@@ -1,0 +1,599 @@
+/* Основные стили */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #000;
+  color: #fff;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ШАПКА */
+.header {
+  background: rgba(0,0,0,0.8);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.nav-menu ul {
+  display: flex;
+  list-style: none;
+}
+
+.nav-menu li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 15px;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+  color: #ffcc00;
+  border-bottom: 2px solid #ffcc00;
+}
+
+.header-actions .btn {
+  margin-left: 15px;
+}
+
+.user-icon img {
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ГЛАВНЫЙ БАННЕР */
+.hero {
+  height: 80vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+/* Что мы делаем */
+.what-we-do {
+  padding: 80px 0;
+  background: #0a0a0a;
+}
+
+.content-row {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.image-col img {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+}
+
+.text-col h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.text-col p {
+  margin-bottom: 20px;
+}
+
+/* Знаки зодиака */
+.zodiac-section {
+  padding: 80px 0;
+  background: #000;
+}
+
+.zodiac-section h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.zodiac-section p {
+  text-align: center;
+  margin-bottom: 40px;
+  opacity: 0.8;
+}
+
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.zodiac-item {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  transition: transform 0.3s, background 0.3s;
+  cursor: pointer;
+}
+
+.zodiac-item:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-5px);
+}
+
+.zodiac-item img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+}
+
+.zodiac-item h3 {
+  font-size: 1.1rem;
+  margin: 5px 0;
+}
+
+.zodiac-item p {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* КНОПКИ */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background: #ffcc00;
+  color: #000;
+}
+
+.btn-primary:hover {
+  background: #ffdd33;
+  transform: scale(1.05);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #ffcc00;
+  color: #ffcc00;
+}
+
+.btn-outline:hover {
+  background: #ffcc00;
+  color: #000;
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+/* ФУТЕР */
+.footer {
+  background: #0a0a0a;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* АНИМАЦИИ — будут в JS */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ГАМБУРГЕР МЕНЮ */
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger-menu span {
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+/* ДОП МЕНЮ */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.95);
+  border-radius: 10px;
+  padding: 15px 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  z-index: 1001;
+  display: none;
+  width: 200px;
+}
+
+.dropdown-menu ul {
+  list-style: none;
+}
+
+.dropdown-menu ul li a {
+  display: block;
+  padding: 10px 20px;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.dropdown-menu ul li a:hover {
+  background: rgba(255, 204, 0, 0.1);
+}
+
+/* АДАПТИВНОЕ МЕНЮ (на маленьких экранах) */
+@media (max-width: 768px) {
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .header-actions .btn,
+  .user-icon {
+    display: none;
+  }
+
+  .dropdown-menu.active {
+    display: block;
+  }
+}
+
+/* СТИЛИ СТРАНИЦЫ СТАТЕЙ */
+.articles-section {
+  padding: 60px 0;
+  background: #0a0a0a;
+}
+
+.articles-section h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.article-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, background 0.3s;
+}
+
+.article-card:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-5px);
+}
+
+.article-date {
+  color: #ffcc00;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.article-card h3 {
+  font-size: 1.6rem;
+  margin: 15px 0;
+}
+
+.article-img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 15px 0;
+  box-shadow: 0 0 10px rgba(255,255,255,0.1);
+}
+
+.article-card p {
+  margin: 15px 0;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.article-card .btn-outline {
+  margin-top: 15px;
+}
+
+/* СТИЛЬ ДЛЯ СТРАНИЦЫ ЗОДИАКА */
+.zodiac-history-section {
+  padding: 60px 0;
+  background: #0a0a0a;
+}
+
+.zodiac-article {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.7;
+}
+
+.zodiac-article h2 {
+  font-size: 2.2rem;
+  margin: 30px 0 15px;
+  color: #ffcc00;
+}
+
+.zodiac-article h3 {
+  font-size: 1.6rem;
+  margin: 25px 0 10px;
+}
+
+.zodiac-article p {
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.zodiac-item {
+  text-align: center;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+
+.zodiac-item img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+}
+
+.zodiac-item h3 {
+  font-size: 1rem;
+}
+
+/* ================ АСТРОНОМИЧЕСКАЯ ЛЕНТА ВРЕМЕНИ ================ */
+.timeline-section {
+  padding: 80px 0;
+  background: #000;
+}
+
+.timeline-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+.timeline-section p {
+  text-align: center;
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+.timeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  padding: 30px 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timeline::-webkit-scrollbar {
+  height: 8px;
+}
+
+.timeline::-webkit-scrollbar-thumb {
+  background: #ffcc00;
+  border-radius: 10px;
+}
+
+.timeline-event {
+  flex: 0 0 auto;
+  width: 280px;
+  scroll-snap-align: start;
+  position: relative;
+  padding-top: 40px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.timeline-event:hover {
+  transform: translateY(-10px);
+}
+
+.event-dot {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background: #ffcc00;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+  z-index: 2;
+}
+
+.event-year {
+  display: block;
+  color: #ffcc00;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.event-card {
+  background: rgba(30, 30, 40, 0.7);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+.timeline-event:hover .event-card {
+  background: rgba(40, 40, 60, 0.9);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+}
+
+.event-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.event-card p {
+  font-size: 0.95rem;
+  color: #ddd;
+  margin-bottom: 15px;
+}
+
+.event-img {
+  width: 100%;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* АДАПТИВ */
+@media (max-width: 768px) {
+  .timeline {
+    gap: 30px;
+  }
+
+  .timeline-event {
+    width: 220px;
+  }
+}
+
+/* ================ STELLARIUM SKY MAP ================ */
+.sky-map-section {
+  padding: 80px 0;
+  background: #0a0a15;
+}
+
+.sky-map-section h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+.sky-map-section p {
+  text-align: center;
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+.stellarium-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 30px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,204,0,0.2);
+}
+
+#stellariumFrame {
+  width: 100%;
+  height: 500px;
+  background: #000;
+  border: none;
+}
+
+.sky-controls {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.sky-controls label {
+  color: #ddd;
+  font-size: 0.9rem;
+}
+
+.sky-controls select,
+.sky-controls input {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 1rem;
+}
+
+.sky-controls select:focus,
+.sky-controls input:focus {
+  outline: 1px solid #ffcc00;
+}

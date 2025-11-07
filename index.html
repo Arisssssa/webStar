@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Path is Illuminated by Stars</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ШАПКА / МЕНЮ -->
+<header class="header">
+  <div class="container header-container">
+    <div class="logo">
+      <img src="assets/images/logo.jpg" alt="AUGURY" width="120">
+    </div>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="index.html" class="active">HOME</a></li>
+        <li><a href="articles.html">ARTICLES</a></li>
+        <li><a href="zodiac.html">ZODIAC</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-small">APPOINTMENTS</button>
+      <div class="user-icon"><img src="assets/images/user-avatar.png" alt="User" width="30"></div>
+      <!-- ГАМБУРГЕР МЕНЮ -->
+      <div class="hamburger-menu" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ДОП МЕНЮ (скрыто по умолчанию) -->
+  <div class="dropdown-menu" id="dropdownMenu">
+    <ul>
+      <li><a href="#">Cosmos</a></li>
+      <li><a href="#">Universe</a></li>
+      <li><a href="#">Stars & Galaxies</a></li>
+      <li><a href="#">Aurora Borealis</a></li>
+      <li><a href="#">Deep Space</a></li>
+    </ul>
+  </div>
+</header>
+
+  <!-- ГЛАВНЫЙ БАННЕР -->
+  <section class="hero" style="background-image: url('assets/images/hero-bg.jpg')">
+    <div class="container hero-content">
+      <h1>Your path is illuminated by a road-map of stars.</h1>
+      <p>Predict Future</p>
+      <button class="btn btn-primary">Discover More</button>
+    </div>
+  </section>
+
+  <!-- ЧТО МЫ ДЕЛАЕМ -->
+  <section class="what-we-do">
+    <div class="container">
+      <div class="content-row">
+        <div class="image-col">
+          <img src="assets/images/astrology-diagram.png" alt="Astrology Diagram" class="diagram">
+        </div>
+        <div class="text-col">
+          <h2>What we do</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p>
+          <button class="btn btn-outline">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================ INTERACTIVE STELLARIUM SKY MAP ================ -->
+<div class="sky-map-section">
+  <div class="container">
+    <h2>Interactive Night Sky Map</h2>
+    <p>Explore the stars in real-time. Select your location and time to see what's visible.</p>
+
+    <!-- Виджет Stellarium Web -->
+    <div class="stellarium-container">
+      <iframe
+        id="stellariumFrame"
+        src="https://stellarium-web.org/"
+        width="100%"
+        height="500px"
+        frameborder="0"
+        allowfullscreen
+        loading="lazy"
+        title="Interactive Stellarium Sky Map">
+      </iframe>
+    </div>
+
+    <!-- Управление -->
+    <div class="sky-controls">
+      <label for="locationPicker">Choose Location:</label>
+      <select id="locationPicker" class="btn">
+        <option value="">— Select a city —</option>
+        <option value="55.7558,37.6176">Moscow</option>
+        <option value="40.7128,-74.0060">New York</option>
+        <option value="51.5074,-0.1278">London</option>
+        <option value="35.6895,139.6917">Tokyo</option>
+        <option value="-33.8688,151.2093">Sydney</option>
+      </select>
+
+      <label for="timePicker">Time (22:00 local):</label>
+      <input type="time" id="timePicker" value="22:00" class="btn">
+    </div>
+  </div>
+</div>
+
+  
+
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 AUGURY. All rights reserved. Educational site about stars and science.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
